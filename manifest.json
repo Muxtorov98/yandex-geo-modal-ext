@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Yandex Polygon Extractor ok",
+  "version": "1.2",
+  "description": "Yandex xaritadan polygonni olib, chizadi va Telegramga yuboradi.",
+  "permissions": ["scripting", "activeTab", "storage", "webRequest"],
+  "host_permissions": [
+    "https://yandex.uz/*",
+    "https://yandex.ru/*",
+    "https://yandex.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://yandex.uz/*",
+        "https://yandex.ru/*",
+        "https://yandex.com/*"
+      ],
+      "js": ["leaflet.js", "content.js"],
+      "css": ["leaflet.css", "modal.css"],
+      "run_at": "document_end"
+    }
+  ]
+}
